@@ -90,20 +90,26 @@ export const QwikCdkRoot = component$<QwikCdkRootProps>(props => {
   // it builds (keyboard routing, outside-click routing, dialog scroll
   // strategy) are overlay/dialog machinery anyway, which rule 7 and this
   // remediation explicitly scope out.
-  useVisibleTask$(({cleanup}) => {
-    // May already exist if an overlay was opened before this task ran.
-    const {
-      keyboardDispatcher: kbd,
-      outsideClickDispatcher: ocd,
-      navigationDispatcher: nd,
-    } = ensureCdkDispatchers(internals);
+  useVisibleTask$(
+    ({cleanup}) => {
+      // May already exist if an overlay was opened before this task ran.
+      const {
+        keyboardDispatcher: kbd,
+        outsideClickDispatcher: ocd,
+        navigationDispatcher: nd,
+      } = ensureCdkDispatchers(internals);
 
-    cleanup(() => {
-      kbd.dispose();
-      ocd.dispose();
-      nd.dispose();
-    });
-  });
+      cleanup(() => {
+        kbd.dispose();
+        ocd.dispose();
+        nd.dispose();
+      });
+    },
+    // The root renders no element of its own (a fragment): nothing for the
+    // default `intersection-observer` strategy to watch. Qwik fell back to
+    // `document-ready` anyway, warning about it in dev (every test render).
+    {strategy: 'document-ready'},
+  );
 
   // Auto-load overlay-structure styles if requested (default true), inside `@layer qwik-cdk`
   // (scripts/css-layer.mjs).
