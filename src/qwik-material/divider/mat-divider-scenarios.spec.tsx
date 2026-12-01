@@ -38,6 +38,11 @@ describe('MatDivider — sanity', () => {
     expect(cfg).toBeDefined();
   });
 
+  it('MatDividerProps accepts the host style (a vertical divider’s height)', () => {
+    const p: MatDividerProps = {vertical: true, style: {height: '2rem'}};
+    expect(p.style).toEqual({height: '2rem'});
+  });
+
   it('MatDividerProps accepts the boolean surface', () => {
     const p: MatDividerProps = {vertical: true, inset: true};
     expect(p.vertical).toBe(true);

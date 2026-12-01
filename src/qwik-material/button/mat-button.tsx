@@ -34,6 +34,7 @@ const KNOWN_PROPS = new Set<string>([
   'disableRipple',
   'disabledInteractive',
   'href',
+  'anchor',
   'target',
   'type',
   'onClick$',
@@ -72,6 +73,11 @@ export interface MatButtonProps {
   disabledInteractive?: boolean;
   /** When set, renders <a href> instead of <button>. Click is prevented if disabled. */
   href?: string;
+  /**
+   * Renders an `<a>` even without `href` — upstream's `<a mat-button>` (`MatAnchor`) on an anchor with no `href`: not
+   * focusable, as any such `<a>`, its click the consumer's (`onClick$`). With `href`, implied.
+   */
+  anchor?: boolean;
   /** Native `<a>` `target` attribute (e.g. `'_blank'`). Ignored when `href`
    *  is unset — upstream's matButton directive never restricts this
    *  attribute, it's just a plain native binding on the consumer's own
@@ -171,7 +177,7 @@ export const MatButton = component$<MatButtonProps>(props => {
   // `href` is read here anyway (the host tag depends on it), so the attribute takes the plain
   // value: `href={props.href}` would add a derived signal per button.
   const href = props.href;
-  const isAnchor = href != null;
+  const isAnchor = href != null || !!props.anchor;
   const nativelyDisabled = !!props.disabled && !disabledInteractive;
 
   // Upstream `ngAfterViewInit(): this._focusMonitor.monitor(this._elementRef,

@@ -16,6 +16,9 @@ export interface MatDividerProps {
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string | ReadonlyArray<string>;
+  /** The host's inline style: upstream's `<mat-divider style="…">` is the consumer's own element (e.g. a vertical
+   *  divider's `height`). */
+  style?: string | Record<string, string | number>;
   id?: string;
 }
 
@@ -42,6 +45,7 @@ export const MatDivider = component$<MatDividerProps>(props => {
     <mat-divider
       id={props.id}
       class={classes}
+      style={props.style}
       role="separator"
       aria-orientation={vertical ? 'vertical' : 'horizontal'}
       aria-label={props['aria-label']}

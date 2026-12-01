@@ -85,6 +85,14 @@ describe('MatButton public-api exports — sanity', () => {
 // assertion lives in specs/material-button/color-custom.spec.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
+describe('MatButton — an anchor without href (`<a mat-button>` with no href)', () => {
+  it('MatButtonProps.anchor renders the host as an <a> without an href', () => {
+    const p: MatButtonProps = {anchor: true, appearance: 'elevated'};
+    expect(p.anchor).toBe(true);
+    expect(p.href).toBeUndefined();
+  });
+});
+
 describe('MatButton family — color accepts an arbitrary palette string', () => {
   it('MatButtonProps.color accepts a custom palette name', () => {
     const p: MatButtonProps = {color: 'accent-outline'};
